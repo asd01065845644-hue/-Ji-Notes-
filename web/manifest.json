@@ -1,6 +1,6 @@
 {
-    "name": "to_do_list_app",
-    "short_name": "to_do_list_app",
+    "name": "Notes App",
+    "short_name": "Notes App",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

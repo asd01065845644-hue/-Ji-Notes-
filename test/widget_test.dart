@@ -8,23 +8,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:to_do_list_app/main.dart';
+import 'package:to_do_list_app/app/app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Notes App renders and can add note', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const App());
+    expect(find.text('Notes'), findsOneWidget);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Create note
+    await tester.tap(find.byIcon(Icons.edit_note_rounded));
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Editor opened, type title and content
+    await tester.enterText(find.byType(TextField).at(0), 'Test Note');
+    await tester.enterText(find.byType(TextField).at(1), 'Hello world');
+    await tester.tap(find.byIcon(Icons.save_rounded));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Back on list with the new note visible
+    expect(find.text('Test Note'), findsOneWidget);
   });
 }
